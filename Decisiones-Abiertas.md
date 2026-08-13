@@ -13,15 +13,6 @@ US-STK-02 | Gestión de stock multi-depósito | Gestión de categorías
 <p><strong>Propuesta:</strong> adoptar la numeración de la planilla (tiene criterios de aceptación redactados) y corregir el informe.</p>
 <p><strong>Dueño:</strong> Mateo Quartin (Analista Funcional) · <strong>Estado:</strong> abierta</p>
 <hr>
-<h2>D-002 · Velocidad comprometida vs. alcance real</h2>
-<p><strong>Problema:</strong> el informe declara 29 SP de velocidad; la planilla asigna las 14 historias de Stock (74 SP) al Sprint 1; el alcance cargado en GitHub son 54 SP.</p>
-<p><strong>Opciones:</strong></p>
-<ul>
-<li><strong>A</strong> — GitHub refleja el informe: dejar en Sprint 1 solo las 5 historias del informe y mover los maestros a un <code>Sprint 0 – Maestros</code></li>
-<li><strong>B</strong> — Mantener los 54 SP y corregir la velocidad declarada en el informe</li>
-</ul>
-<p><strong>Dueño:</strong> Gonzalo Villalba (PM) · <strong>Estado:</strong> abierta</p>
-<hr>
 <h2>D-003 · Totales del backlog inconsistentes</h2>
 <p><strong>Problema:</strong> la planilla suma 120 US / 606 SP; el Product Backlog v2 (docx) declara 104 US / 548 SP.</p>
 <p><strong>Impacto:</strong> los porcentajes por épica del documento entregado no cierran con el backlog real.</p>
@@ -62,18 +53,6 @@ Cuestiones sin resolver que están generando inconsistencias en la documentació
 **Propuesta:** adoptar la numeración de la planilla (tiene criterios de aceptación redactados) y corregir el informe.
 
 **Dueño:** Mateo Quartin (Analista Funcional) · **Estado:** abierta
-
----
-
-## D-002 · Velocidad comprometida vs. alcance real
-
-**Problema:** el informe declara 29 SP de velocidad; la planilla asigna las 14 historias de Stock (74 SP) al Sprint 1; el alcance cargado en GitHub son 54 SP.
-
-**Opciones:**
-- **A** — GitHub refleja el informe: dejar en Sprint 1 solo las 5 historias del informe y mover los maestros a un `Sprint 0 – Maestros`
-- **B** — Mantener los 54 SP y corregir la velocidad declarada en el informe
-
-**Dueño:** Gonzalo Villalba (PM) · **Estado:** abierta
 
 ---
 
