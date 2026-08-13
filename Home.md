@@ -16,7 +16,7 @@ Buscando un documento | Fuentes de Verdad
 <h2>Estado actual</h2>
 <ul>
 <li><strong>Sprint activo:</strong> Sprint 1 — Núcleo de Stock (01/06/2026 → 15/06/2026)</li>
-<li><strong>Velocidad registrada:</strong> 29 SP (Sprint 1)</li>
+<li><strong>Velocidad registrada:</strong> 54 SP (Sprint 1)</li>
 <li><strong>Módulo en desarrollo:</strong> E14 — Stock (incluye Productos)</li>
 <li><strong>Issues abiertos:</strong> 19 en el Project <code>StockPro SistemasIII</code></li>
 </ul>
