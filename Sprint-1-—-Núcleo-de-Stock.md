@@ -4,14 +4,13 @@
 
 Integrante | Rol
 -- | --
-Gonzalo Villalba | Project Manager
-Mateo Quartin | Analista Funcional
-Nicolás Salas Farjat | Especialista en Base de Datos
-Facundo Sanz | Desarrollador
-Tomás Trogliero | Desarrollador
-Lucas Cenzano | Soporte y Capacitación
-Carmela Serrano Pérez | Directora del Proyecto
-
+Gonzalo Villalba | 
+Mateo Quartin | 
+Nicolás Salas Farjat | 
+Facundo Sanz |
+Tomás Trogliero | 
+Lucas Cenzano | 
+Carmela Serrano Pérez |
 
 <h2>Documento del sprint</h2>
 <p><a href="https://docs.google.com/document/d/1xXcV2t_zwHSWlbMQ429Y4y0JUXgDCbdEja1OFbUZ9YU/edit">Documento de SPRINTS (Drive)</a></p></body></html># Sprint 1 — Núcleo de Stock
@@ -66,7 +65,8 @@ CMP (#15) y alertas (#16)
 | #16 | [US-STK-15] Alertas de stock mínimo | 3 | Alta |
 | | **Total** | **54** | |
 
-> ⚠️ El informe entregado a la cátedra declara **29 SP** de velocidad. La diferencia está sin resolver: ver [[D-002](https://claude.ai/chat/Decisiones-Abiertas)](Decisiones-Abiertas).
+Alcance definitivo del sprint: **54 SP**, decidido en [[ADR-004](https://claude.ai/chat/Registro-de-Decisiones)](Registro-de-Decisiones).
+El informe entregado a la cátedra declara 29 SP y debe corregirse para reflejar este alcance.
 
 ## Diferido a Sprint 1B
 
