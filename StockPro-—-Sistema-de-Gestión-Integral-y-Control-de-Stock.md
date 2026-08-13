@@ -1,4 +1,3 @@
-<html><head></head><body><h1>StockPro — Sistema de Gestión Integral y Control de Stock</h1>
 <p>Wiki del proyecto <strong>StockPro</strong> para <strong>Corralón Norte S.A.</strong> (Licitación N° 001/2026).
 Universidad Católica de Salta · Facultad de Ingeniería · Sistemas III · 2026</p>
 <hr>
