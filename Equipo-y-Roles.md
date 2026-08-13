@@ -5,7 +5,7 @@ Integrante | DNI | Rol en el proyecto
 Carmela Serrano Pérez | 45774284 |
 Gonzalo Villalba | 44444859 | 
 Mateo Quartin | 44864086 | 
-Nicolás Salas Farjat | 44494144 | E
+Nicolás Salas Farjat | 44494144 | 
 Facundo Sanz | 45972002 |
 Tomás Trogliero | 45261365 |
 Lucas Cenzano | 44661963 | 
