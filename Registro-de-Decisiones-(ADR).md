@@ -52,6 +52,38 @@ El criterio es que los maestros del catálogo y la gestión de depósitos son pr
 
 ---
 
+## ADR-005 · Todos desarrollan; los roles son dedicación parcial
+
+**Contexto:** la estructura del pliego declaraba solo dos desarrolladores (Facundo y Tomás) sobre siete integrantes. El Sprint 1 tiene 54 SP: repartidos entre dos personas son 27 SP por cabeza en dos semanas de cursada, inviable. Además, cinco integrantes sin commits son difíciles de sostener ante el factor "Equipo de Trabajo" del modelo de evaluación.
+
+**Decisión:** los siete integrantes forman el equipo de desarrollo. Los roles pasan a ser dedicación parcial. Lucas Cenzano asume **Scrum Master y Product Owner** simultáneamente.
+
+**Consecuencias:**
+- La validación de criterios de aceptación queda en Mateo Quartin, no en el PO. Sin esa separación, el PO aprobaría su propia definición de alcance y el DoD perdería sentido.
+- El informe del Sprint 1 registra a Mateo como Product Owner aceptando las historias en la Review. Hay que **actualizar ese documento** y dejar constancia del cambio de organización con su fecha, o queda un cambio de rol sin explicar.
+- Gonzalo y Carmela toman historias de 2 y 3 SP: son ABMs acotados, apropiados para quien programa menos.
+- Los roles del pliego se mantienen en la documentación formal; esta capa ágil se superpone, no los reemplaza.
+
+**Fecha:** 2026-08-13 · **Decisión de:** Lucas Cenzano, a confirmar con Mateo Quartin y Gonzalo Villalba
+
+---
+
+## ADR-006 · Organización por áreas dentro de cada módulo, no por módulos completos en paralelo
+
+**Contexto:** el equipo propuso que cada integrante fuera dueño de "un módulo". Los módulos del pliego se ejecutan en orden secuencial (Stock → Compras → Proveedores...), ya comunicado a la cátedra en el Documento de SPRINTS, y el Sprint 1 es en su totalidad el módulo Stock. Repartir módulos completos en paralelo desde ahora habría significado empezar Compras y Proveedores antes de tiempo, o dejar a la mitad del equipo sin trabajo durante el Sprint 1.
+
+**Decisión:** se mantiene el orden secuencial entre módulos. Dentro de cada módulo se aplica la idea de dueño único a nivel de **área funcional**. Para el Sprint 1 (Stock), las siete áreas son: Infraestructura y Documentación, Modelo de Datos, Catálogo Maestro, Depósitos y Configuración, Consulta en Tiempo Real, Movimientos y Recepción, Valorización y Alertas. La misma lógica se repite dentro de Compras en el Sprint 2 y dentro de Proveedores en el Sprint 3.
+
+**Consecuencias:**
+- Se preserva la secuencia de sprints ya entregada a la cátedra; esta decisión no la modifica.
+- Mateo Quartin pasa a ser dueño de un área (Movimientos y Recepción) además de validador funcional del resto. Su propia área la valida Lucas Cenzano, para no romper la regla de que nadie aprueba su propio trabajo.
+- El modelo de datos (Nicolás) sigue siendo la única dependencia dura antes de que el resto pueda empezar.
+- Riesgo de silos: cada área la conoce a fondo una sola persona. Se mitiga con revisor cruzado obligatorio por área y con que la tabla `stock`, compartida por todas las áreas, la mantiene únicamente Nicolás.
+
+**Fecha:** 2026-08-13 · **Decisión de:** equipo completo
+
+---
+
 ## Plantilla para nuevos ADR
 
 ```markdown
