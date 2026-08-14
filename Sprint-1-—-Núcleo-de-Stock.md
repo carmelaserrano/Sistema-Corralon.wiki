@@ -1,16 +1,17 @@
-<p><strong>Período:</strong> 01/06/2026 → 15/06/2026 (2 semanas)
+<p><strong>Período:</strong> 14/08/2026 → 28/08/2026 (2 semanas)
 <strong>Objetivo:</strong> implementar las funcionalidades básicas del módulo de Stock necesarias para consultar, controlar y actualizar el inventario en tiempo real.</p>
 <h2>Roles asignados en este sprint</h2>
 
 Integrante | Rol
 -- | --
-Gonzalo Villalba | 
-Mateo Quartin | 
-Nicolás Salas Farjat | 
-Facundo Sanz |
-Tomás Trogliero | 
-Lucas Cenzano | 
-Carmela Serrano Pérez |
+Gonzalo Villalba | Project Manager
+Mateo Quartin | Analista Funcional
+Nicolás Salas Farjat | Especialista en Base de Datos
+Facundo Sanz | Desarrollador
+Tomás Trogliero | Desarrollador
+Lucas Cenzano | Soporte y Capacitación
+Carmela Serrano Pérez | Directora del Proyecto
+
 
 <h2>Documento del sprint</h2>
 <p><a href="https://docs.google.com/document/d/1xXcV2t_zwHSWlbMQ429Y4y0JUXgDCbdEja1OFbUZ9YU/edit">Documento de SPRINTS (Drive)</a></p></body></html># Sprint 1 — Núcleo de Stock
@@ -78,6 +79,23 @@ El informe entregado a la cátedra declara 29 SP y debe corregirse para reflejar
 | [US-STK-14] Reportes de stock | 5 |
 
 `US-STK-11` depende de `US-STK-12`: la toma de inventario genera un ajuste, no modifica stock directamente.
+
+
+## Asignación de issues
+
+Organización por **áreas con dueño único**, no por asignación issue a issue. El detalle de qué issue cae en qué área y quién revisa está en [[Equipo y Roles](https://claude.ai/chat/Equipo-y-Roles)](Equipo-y-Roles). Acá el resumen de carga:
+
+| Dueño | Área | SP |
+|---|---|---|
+| Gonzalo | Catálogo Maestro | 15 |
+| Tomás | Depósitos y Configuración | 13 |
+| Mateo | Movimientos y Recepción | 13 |
+| Carmela | Valorización y Alertas | 8 |
+| Facundo | Consulta en Tiempo Real | 5 |
+| Nicolás | Modelo de Datos | — (foundational) |
+| Lucas | Infraestructura y Documentación | — (foundational) |
+
+Nicolás entrega el modelo de datos antes de que las demás áreas puedan avanzar en serio. Es el único punto de sincronización dura del sprint.
 
 ## Sprint Review — 15/06/2026
 
