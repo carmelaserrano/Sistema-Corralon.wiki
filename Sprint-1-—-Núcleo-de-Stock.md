@@ -1,3 +1,4 @@
+<html><head></head><body><h1>Sprint 1 — Núcleo de Stock</h1>
 <p><strong>Período:</strong> 01/06/2026 → 15/06/2026 (2 semanas)
 <strong>Objetivo:</strong> implementar las funcionalidades básicas del módulo de Stock necesarias para consultar, controlar y actualizar el inventario en tiempo real.</p>
 <h2>Roles asignados en este sprint</h2>
