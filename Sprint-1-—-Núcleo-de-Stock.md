@@ -1,4 +1,4 @@
-<p><strong>Período:</strong> 14/08/2026 → 28/08/2026 (2 semanas)
+<p><strong>Período:</strong> 01/06/2026 → 15/06/2026 (2 semanas)
 <strong>Objetivo:</strong> implementar las funcionalidades básicas del módulo de Stock necesarias para consultar, controlar y actualizar el inventario en tiempo real.</p>
 <h2>Roles asignados en este sprint</h2>
 
@@ -68,6 +68,21 @@ CMP (#15) y alertas (#16)
 
 Alcance definitivo del sprint: **54 SP**, decidido en [[ADR-004](https://claude.ai/chat/Registro-de-Decisiones)](Registro-de-Decisiones).
 El informe entregado a la cátedra declara 29 SP y debe corregirse para reflejar este alcance.
+
+## Entregables de la cátedra
+
+Tres pedidos del profesor, además del incremento funcional. Van como issues de documentación, no colgados de ninguna historia:
+
+| Entregable | Fecha | Issue | Dueño |
+|---|---|---|---|
+| DER — Diagrama Entidad-Relación | Mitad de sprint (08/06) | [DOC] DER | Nicolás |
+| DFD — Diagrama de Flujo de Datos | Mitad de sprint (08/06) | [DOC] DFD | Mateo |
+| Manual de usuario | Cierre de sprint (15/06) | [DOC] Manual de usuario | Lucas |
+| Matriz de casos de prueba | Cierre de sprint (15/06) | [DOC] Matriz de casos de prueba | Lucas (consolida) |
+
+El DER y el DFD tienen su propio milestone (`Sprint 1 – Entrega intermedia`) para que no se mezclen con la fecha del sprint completo y terminen escribiéndose la última noche.
+
+Los casos de prueba **no son un issue por caso**: cada dueño de área agrega una sección a su propio issue (ver [[Casos-de-Prueba]]), reutilizando los "Casos de error" que ya están documentados en [[Contratos-de-API]].
 
 ## Diferido a Sprint 1B
 
