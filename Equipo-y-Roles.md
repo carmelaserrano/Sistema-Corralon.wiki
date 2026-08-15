@@ -1,3 +1,4 @@
+
 <p>Organización vigente a partir del <strong>13/08/2026</strong> (<a href="https://claude.ai/chat/Registro-de-Decisiones">ADR-005</a>).</p>
 <p>Principio de fondo: <strong>los siete integrantes desarrollan.</strong> Los roles son dedicación parcial, no puestos exclusivos. Con dos desarrolladores no se sostienen 54 SP en dos semanas; con seis, sí.</p>
 <h2>Integrantes</h2>
