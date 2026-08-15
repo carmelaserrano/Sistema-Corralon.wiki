@@ -1,3 +1,4 @@
+# Registro de Decisiones (ADR)
 
 Decisiones técnicas y de producto ya tomadas. Cada una queda registrada para que nadie la vuelva a discutir sin contexto nuevo.
 
@@ -81,6 +82,25 @@ El criterio es que los maestros del catálogo y la gestión de depósitos son pr
 - Riesgo de silos: cada área la conoce a fondo una sola persona. Se mitiga con revisor cruzado obligatorio por área y con que la tabla `stock`, compartida por todas las áreas, la mantiene únicamente Nicolás.
 
 **Fecha:** 2026-08-13 · **Decisión de:** equipo completo
+
+---
+
+## ADR-007 · DER, DFD, manual y casos de prueba: cómo se organizan sin inflar el backlog
+
+**Contexto:** la cátedra pidió tres entregables nuevos: DER y DFD a mitad de sprint, manual de usuario al cierre. Además, las historias necesitan casos de prueba formales, no solo criterios de aceptación. Crear un issue por cada caso de prueba (más de 60 issues) habría inflado el board sin agregar trazabilidad real.
+
+**Decisión:**
+- DER y DFD son issues de documentación propios, con un milestone nuevo (`Sprint 1 – Entrega intermedia`) separado del cierre del sprint, para que su fecha más temprana no se pierda de vista.
+- El manual de usuario es un issue propio, pero se escribe de forma incremental: cada dueño de área redacta el capítulo de su pantalla al cerrar su historia, y Lucas consolida al final.
+- Los casos de prueba viven **dentro** de cada issue de historia, como sección nueva, con ID `TC-STK-<historia>-<caso>`. Se consolidan en una página de wiki (`Casos-de-Prueba`) a cargo de Lucas.
+- Los "Casos de error" ya documentados junto al contrato de API de cada historia se reutilizan como casos de prueba negativos — no se redactan de nuevo.
+
+**Consecuencias:**
+- El board no se infla con issues de un solo caso de prueba.
+- El DER, en particular, no se puede dar por bueno hasta que se resuelva si se aplica la migración con los campos faltantes (código de barras, comprometido, configuración mín/máx, estado en movimientos, CMP). Queda como criterio explícito en #5.
+- Mateo no suma carga nueva más allá del DFD, que le corresponde por su rol de Analista Funcional; la consolidación de casos de prueba y el manual quedan en Lucas.
+
+**Fecha:** 2026-08-15 · **Decisión de:** equipo completo
 
 ---
 
