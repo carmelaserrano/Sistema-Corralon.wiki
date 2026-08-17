@@ -1,39 +1,72 @@
-<p>PostgreSQL, esquema normalizado en 3FN.</p>
-<h2>Entidades</h2>
-<pre><code>Categoria ──1:N──┐
-Marca ──────1:N──┼──&gt; Articulo ──1:N──&gt; Stock &lt;──N:1── Deposito
-UnidadMedida 1:N─┘         │              │
-                           │              ├──1:N──&gt; Reserva
-                           ├──1:N──&gt; Movimiento
-                           └──1:N──&gt; ListaPrecio
-</code></pre>
-<h2>Tablas</h2>
+PostgreSQL, esquema normalizado en 3FN.
 
-Tabla | Rol | Notas
--- | -- | --
-categoria | Maestro | No se elimina si tiene artículos asociados
-marca | Maestro | Ídem
-unidad_medida | Maestro | Incluye factores de conversión
-articulo | Maestro | SKU único, código de barras único, atributos logísticos (peso, volumen, fraccionamiento)
-deposito | Maestro | Casa Central, Depósito A, Depósito B. No se elimina con stock asociado
-stock | Operativa | Tabla intermedia artículo × depósito. Contador persistido
-configuracion_stock | Operativa | Mínimo y máximo por artículo/depósito
-movimiento_stock | Operativa | INSERT-only. Ingreso, egreso, transferencia, ajuste, devolución
-reserva | Operativa | Acopios y fideicomisos. Afecta disponible, no físico
-lista_precio | Operativa | Márgenes por categoría y precios vigentes
+## Entidades
 
+```text
+categorias ──1:N──┐
+marcas ──────1:N──┼──> productos ──1:N──> stock_x_deposito <──N:1── depositos
+unidades_medida 1:N┘       │                  │
+                           │                  └── configuracion_stock
+                           │
+                           └── detalle_movimiento <── movimientos_stock
+                                                    │
+tipos_movimiento ───────────────────────────────────┘
 
-<h2>Dos decisiones de diseño que no se negocian</h2>
-<p><strong>1. <code>stock</code> se persiste, no se calcula al vuelo.</strong>
-Consultar el disponible sumando todo el historial de movimientos sería demasiado lento para las consultas en tiempo real que hacen Ventas y E-commerce. La tabla <code>stock</code> es un contador que se actualiza con cada movimiento confirmado.</p>
-<p><strong>2. <code>movimiento_stock</code> necesita dos campos de depósito.</strong>
-<code>deposito_origen</code> y <code>deposito_destino</code>, no uno solo. Sin eso no se pueden representar transferencias.</p>
-<h2>Requisitos técnicos</h2>
-<ul>
-<li>Índices compuestos sobre (<code>articulo_id</code>, <code>deposito_id</code>) para búsquedas multi-depósito</li>
-<li>Transacciones ACID con bloqueo a nivel de registro para movimientos concurrentes sobre el mismo SKU</li>
-<li><code>movimiento_stock</code> inmutable: sin UPDATE ni DELETE, ni siquiera para administradores</li>
-<li>Tiempo de respuesta de la consulta de stock: <strong>&lt; 500 ms</strong> en condiciones normales</li>
-</ul>
-<h2>Migraciones</h2>
-<p>Todas versionadas y aplicadas por el pipeline automatizado. Nunca se aplican cambios a mano en ningún entorno.</p></body></html>
+tipos_deposito ──1:N──> depositos
+
+depositos ──> movimientos_stock como depósito origen y destino
+```
+
+## Tablas
+
+| Tabla | Rol | Notas |
+|---|---|---|
+| categorias | Maestro | Clasificación de productos |
+| marcas | Maestro | Marca asociada al producto |
+| unidades_medida | Maestro | Unidad de medida del producto |
+| tipos_deposito | Maestro | Clasificación de depósitos |
+| depositos | Maestro | Depósitos físicos |
+| productos | Maestro | SKU único, código de barras, estado y costo medio ponderado |
+| stock_x_deposito | Operativa | Stock físico y comprometido por producto/depósito |
+| configuracion_stock | Operativa | Mínimo y máximo por producto/depósito |
+| tipos_movimiento | Maestro | Tipos de movimiento de stock |
+| movimientos_stock | Operativa | Cabecera del movimiento con depósito origen, destino y estado |
+| detalle_movimiento | Operativa | Productos y cantidades correspondientes a cada movimiento |
+
+## Decisiones de diseño
+
+**1. `stock_x_deposito` persiste el stock físico.**
+
+El stock físico se almacena en `cantidad` y no se calcula sumando el historial completo de movimientos.
+
+El stock comprometido se almacena en `comprometido`.
+
+El stock disponible se calcula como:
+
+`cantidad - comprometido`
+
+**2. `movimientos_stock` posee depósito de origen y depósito de destino.**
+
+Se utilizan `deposito_origen_id` y `deposito_destino_id`, permitiendo representar correctamente ingresos, egresos y transferencias.
+
+## Requisitos técnicos
+
+- Índices para búsquedas por producto y depósito.
+- `configuracion_stock` almacena `min_stock` y `max_stock` por producto/depósito.
+- `productos` contiene `codigo_barras`, `estado_producto` y `costo_medio_ponderado`.
+- `movimientos_stock` contiene `estado_movimiento`.
+- Para usuarios `authenticated`, `movimientos_stock` y `detalle_movimiento` permiten `SELECT` e `INSERT`.
+- No existen policies `UPDATE` ni `DELETE` para usuarios `authenticated` sobre esas tablas.
+
+## Migraciones
+
+Las modificaciones del esquema están versionadas en `supabase/migrations/`.
+
+La migración `0002_completar_modelo_stock.sql` completa el modelo actual y fue aplicada y verificada en Supabase.
+
+## DER
+
+El Diagrama Entidad-Relación actualizado se encuentra versionado en:
+
+- `docs/der.md` — versión editable en Mermaid.
+- `docs/der-stock.svg` — versión gráfica.
